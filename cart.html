@@ -1,0 +1,121 @@
+<html>
+<head>
+<title>Naayuu's Fashion</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="naayuu.css">
+</head>
+<body>
+<header>
+
+<ul>
+<li><div class="logo"><img src="photo/logo.png" alt="Website logo"></div></li>
+<li><a href="index.html">Home</a></li>
+<li><a href="products.html">Products</a></li>
+<li><a href="cart.html">Your Cart</a></li>
+<li><a href="contact.html">Contact Us</a></li>
+</ul>
+</header>
+<div class="cart-top">
+
+    <h1 class="cart-heading">Your Cart 🛒</h1>
+
+    <button class="clear-cart" onclick="clearCart()">
+        Clear Cart 🗑️
+    </button>
+
+</div>
+<div id="cart-items"></div>
+
+<footer class="footer" style="background:black;">
+<div class="footer-container">
+<div class="footer-logo">
+<h2>Naayuu's Fashion</h2>
+<p>Style That Defines You ✨</p>
+</div>
+<div class="footer-links">
+<h3>Quick Links</h3>
+<ul>
+<li><a href="home.html">Home</a></li>
+<li><a href="products.html">Products</a></li>
+<li><a href="cart.html">Your Cart</a></li>
+<li><a href="contact.html">Contact Us</a></li>
+</ul>
+</div>
+<div class="footer-contact">
+<h3>Contact Us</h3>
+<p>Email: info@naayuufashion.com</p>
+</div>
+</div>
+</footer>
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function displayCart(){
+
+    let output = "";
+
+    if(cart.length === 0){
+
+        output = "<h2 style='text-align:center;color:white;'>Cart is Empty 🛒</h2>";
+
+    }else{
+
+        cart.forEach((item,index) => {
+
+            output += `
+            <div class="cart-item">
+
+                <img src="${item.image}" alt="${item.name}">
+
+                <h3>${item.name}</h3>
+
+                <p>${item.price}</p>
+
+                <div class="cart-buttons">
+
+                    <button class="buy-btn"
+                    onclick="buyNow('${item.name}')">
+                        Buy Now 🛍️
+                    </button>
+
+                    <button class="remove-btn"
+                    onclick="removeItem(${index})">
+                        Remove ❌
+                    </button>
+
+                </div>
+
+            </div>
+            `;
+        });
+    }
+
+    document.getElementById("cart-items").innerHTML = output;
+}
+
+function removeItem(index){
+
+    cart.splice(index,1);
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    displayCart();
+}
+
+function buyNow(productName){
+
+    alert("Order Placed Successfully for " + productName + " 🎉");
+}
+
+displayCart();
+function clearCart(){
+
+localStorage.removeItem("cart");
+
+location.reload();
+
+}
+</script>
+</body>
+</html>
